@@ -1,0 +1,40 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js"></script>
+    
+</head>
+<body onload="show()">
+    <div id="whole">
+        <div id="header">
+            <h2>BOOKMARKS</h2>
+        </div>
+        <!-- <h2>BOOKMARKS</h2> -->
+        <strong><label for="">Select Category</label></strong>
+        <br>
+        <select name="categories" id="cat" onclick="addCategory()">
+            <option value="google">google</option>
+            <option value="twitter">twitter</option>
+            <option value="facebook">facebook</option>
+            <option value="w3schools">w3schools</option>
+            <option value="add" >add Category</option>
+
+        </select>
+        <br>
+        <strong><label>Enter Content</label></strong>
+        <br>
+        <input type="text" name="" id="book">
+        <br>
+        <button type="button" onclick="storedata()">Submit</button>
+        <button type="reset" onclick="reset()">reset</button>
+        <button id="remove" type="button" onclick="removeCategory()">Removecategory</button>
+        <p id="output"></p>
+    </div>
+
+</body>
+</html>

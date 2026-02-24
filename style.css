@@ -1,0 +1,48 @@
+ #whole {
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 8px 4px 8px rgba(95, 92, 92, 0.1);
+            max-width: 500px;
+            margin: auto;
+            background-color: rgb(136, 136, 134);
+        }
+button{
+    margin-top: 10mm;
+    height: 10mm;
+    width: 20mm;
+    background-color:skyblue;
+    border-radius: 10%;
+    padding-right: 10px;
+    margin-left: 10px;
+}
+#cat{
+    padding: 20px 20px;
+    background-color: rgb(192, 187, 187);
+    margin-bottom: 20px;
+    border-radius: 5px;
+    padding-right: 20px;
+    
+}
+#book{
+    height: 40px;
+    width: 300px;
+    border-radius: 5px;
+}
+label{
+    
+    margin-top: 10px;
+
+}
+#header{
+    background-color: rgb(73, 71, 71);
+    text-align: center;
+    margin: auto;
+    max-width: 500px;
+    border-radius: 20px;
+    padding: 2px;
+    margin-bottom: 10px;
+}
+#remove{
+   width: 110px;
+  
+}
