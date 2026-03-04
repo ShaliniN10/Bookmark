@@ -1,97 +1,200 @@
+import React, { useState,  useEffect } from "react";
 
-function storedata() {
-            const data = JSON.parse(localStorage.getItem("groupedData")) || {};
+export default function StoredData() {
+  const [groupedData, setGroupedData] = useState({});
+  const [category, setCategory] = useState("");
+  const [url, setUrl] = useState("");
 
-            let category = document.getElementById("cat").value
-            if(data[category]==null)
-            data[category]=[]
-            let bookmark = document.getElementById("book").value
+ 
+  useEffect(() => {
+    const data = JSON.parse(localStorage.getItem("groupedData")) || {};
+    setGroupedData(data);
+  }, []);
 
-            if (bookmark.trim() === "") {
-                alert("Please enter content");
-                return;
-            }
-            if(validateUrl(bookmark)){ 
-            data[category].push(bookmark);
-            localStorage.setItem("groupedData", JSON.stringify(data));
-            document.getElementById("book").value = ""
-            document.getElementById("cat").value=""
-            show();
-            }else{
-                window.alert("Enter a valid url")
-            }
-        }
+ 
+  useEffect(() => {
+    localStorage.setItem("groupedData", JSON.stringify(groupedData));
+  }, [groupedData]);
 
-        function show() {
-            const data = JSON.parse(localStorage.getItem("groupedData"))
-             
-            let output = "";
-
-            for (const category in data) {
-               // output += '<strong>'+category+'<br></strong>';
-                if (data[category].length > 0) {
-                    output += '<strong>'+category+'<br></strong>';
-                    data[category].forEach((link ,index)=> {
-                        output += `<a  id ="del" href="${link}">${link}</a>`+
-                        `<button onclick="deleteurl('${category}',${index})">delete</button> `+
-                        `<button onclick="editurl('${category}',${index})">edit</button>`+'<br>' ;
-                    });
-                    
-                }
-                output+='<br>'
-            }
-            document.getElementById("output").innerHTML = output;
-
-        }
-        function reset(){
-            document.getElementById("output").innerHTML=""
-            localStorage.removeItem("groupedData")
-        }
-        
-    function addCategory(){
-        let category=document.getElementById("cat")
-        if(category.value=="add"){
-            let newCategory=prompt("Enter new Category:")
-            //localStorage.setItem("groupedData",JSON.stringify(newCategory))
-            let option=document.createElement("option")
-            option.value=newCategory
-            option.textContent=newCategory
-            category.insertBefore(option, category.lastElementChild);
-
-            category=newCategory
-            document.getElementById("cat").value=category
-            storedata()
-
-        }
+ 
+  const validateUrl = (value, categoryData) => {
+    if (categoryData?.some(item => item.url === value)) {
+      alert("Already exists");
+      return false;
     }
-    function deleteurl(category,index){
-        const data = JSON.parse(localStorage.getItem("groupedData"));
-        data[category].splice(index,1)
-        localStorage.setItem("groupedData", JSON.stringify(data));
-        show()
 
+    try {
+      new URL(value);
+      return true;
+    } catch {
+      return false;
     }
-    function editurl(category,index){
-        const data = JSON.parse(localStorage.getItem("groupedData"));
-        let updateurl=window.prompt("Enter edited URL:")
-        if(validateUrl(updateurl)){ 
-        data[category][index]=updateurl
-        localStorage.setItem("groupedData",JSON.stringify(data))
-        show()
-        }
-        else{
-            window.alert("Not an url")
-        }
+  };
+
+  const addBookmark = () => {
+    if (!url.trim()) {
+      alert("Please enter content");
+      return;
     }
-    function validateUrl(category){
-        try{
-            new URL(category)
-                return true
-        }catch{
-                return false
-            }
+
+    if (!category) {
+      alert("Choose one category");
+      return;
     }
+
+    if (!validateUrl(url, groupedData[category])) {
+      alert("Enter valid url");
+      return;
+    }
+
+    const newBookmark = {
+      id: Date.now(),
+      url: url
+    };
+
+    setGroupedData({
+      ...groupedData,
+      [category]: [...(groupedData[category] || []), newBookmark]
+    });
+
+    setUrl("");
+    setCategory("");
+  };
+
+ 
+  const deleteUrl = (cat, id) => {
+    const updatedCategory = groupedData[cat].filter(item => item.id !== id);
+    const updated = { ...groupedData };
+
+    if (updatedCategory.length === 0) {
+      delete updated[cat];
+    } else {
+      updated[cat] = updatedCategory;
+    }
+
+    setGroupedData(updated);
+  };
+
+  
+  const editUrl = (cat, id) => {
+    const newUrl = prompt("Enter edited URL:");
+    if (!newUrl) return;
+
+    try {
+      new URL(newUrl);
+    } catch {
+      alert("Enter valid url");
+      return;
+    }
+
+    const updatedCategory = groupedData[cat].map(item =>
+      item.id === id ? { ...item, url: newUrl } : item
+    );
+
+    setGroupedData({
+      ...groupedData,
+      [cat]: updatedCategory
+    });
+  };
+
+  const addCategory = () => {
+    const newCategory = prompt("Enter new Category:");
+    if (!newCategory || groupedData[newCategory]) return;
+
+    setGroupedData({
+      ...groupedData,
+      [newCategory]: []
+    });
+  };
+
+
+  const removeCategory = () => {
+    const cat = prompt("Enter category to remove:");
+    if (!groupedData[cat]) return;
+
+    const updated = { ...groupedData };
+    delete updated[cat];
+    setGroupedData(updated);
+  };
+
+ 
+  const resetAll = () => {
+    localStorage.removeItem("groupedData");
+    setGroupedData({});
+  };
+
+  return (
+    <div style={{ padding: "20px" }}>
+      <h2>Bookmark Manager</h2>
+
     
-    function removerCategory(){
+      
 
-    }
+      <br /><br />
+
+      
+      <select
+        value={category}
+        onChange={e => setCategory(e.target.value)}
+      >
+        <option value="">Select Category</option>
+        {Object.keys(groupedData).map(cat => (
+          <option key={cat} value={cat}>{cat}</option>
+        ))}
+      </select>
+
+      <input
+        type="text"
+        placeholder="Enter URL"
+        value={url}
+        onChange={e => setUrl(e.target.value)}
+      />
+
+      <button onClick={addBookmark}>Add</button>
+
+      <br /><br />
+
+
+
+    
+      {Object.keys(groupedData).map(cat => (
+        groupedData[cat].length > 0 && (
+          <div key={cat}>
+            <strong>{cat}</strong>
+            <br />
+
+            {groupedData[cat].map(item => (
+              <div key={item.id}>
+                <a
+                  href={item.url}
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  {item.url}
+                </a>
+
+                <button onClick={() => deleteUrl(cat, item.id)}>
+                  Delete
+                </button>
+
+                <button onClick={() => editUrl(cat, item.id)}>
+                  Edit
+                </button>
+
+                <br />
+              </div>
+            ))}
+
+            <br />
+          </div>
+        )
+      ))}
+
+      <div>
+      <button onClick={removeCategory}>Remove Category</button>
+      <button onClick={resetAll}>Reset All</button>
+      <button onClick={addCategory}>Add Category</button>
+      </div>
+    </div>
+  );
+}

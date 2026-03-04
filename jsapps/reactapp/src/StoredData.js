@@ -52,10 +52,7 @@ export default function StoredData() {
       url: url
     };
 
-    setGroupedData({
-      ...groupedData,
-      [category]: [...(groupedData[category] || []), newBookmark]
-    });
+    setGroupedData({...groupedData,[category]: [...(groupedData[category] || []), newBookmark] });
 
     setUrl("");
     setCategory("");
@@ -80,21 +77,21 @@ export default function StoredData() {
     const newUrl = prompt("Enter edited URL:");
     if (!newUrl) return;
 
-    try {
-      new URL(newUrl);
-    } catch {
+    if(!validateUrl(newUrl,cat)){ 
       alert("Enter valid url");
       return;
     }
-
     const updatedCategory = groupedData[cat].map(item =>
       item.id === id ? { ...item, url: newUrl } : item
     );
+  
 
     setGroupedData({
       ...groupedData,
       [cat]: updatedCategory
     });
+   
+
   };
 
   const addCategory = () => {
