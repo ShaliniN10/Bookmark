@@ -1,48 +1,211 @@
- #whole {
+/* #body{
+    margin: 0;
+    padding: 40px;
+}
+
+#whole {
             padding: 30px;
             border-radius: 20px;
-            box-shadow: 8px 4px 8px rgba(95, 92, 92, 0.1);
+            box-shadow: 8px 4px 8px rgba(0,0,0,0.3);
             max-width: 500px;
             margin: auto;
-            background-color: rgb(136, 136, 134);
-        }
+            background-color: rgb(240, 240, 238);
+            margin-top: 10px;
+}
 button{
     margin-top: 10mm;
-    height: 10mm;
-    width: 20mm;
-    background-color:skyblue;
-    border-radius: 10%;
+    height: 13mm;
+    width: 30mm;
+    border-radius: 10px;
     padding-right: 10px;
     margin-left: 10px;
+
+
 }
 #cat{
-    padding: 20px 20px;
+    padding: 10px;
     background-color: rgb(192, 187, 187);
     margin-bottom: 20px;
-    border-radius: 5px;
-    padding-right: 20px;
+    border-radius: 10px;
+    padding-right: 150px;
+    padding-left: 150px;
+    width: 480px;
+    height: 40px;
+    margin-top: 10px;
     
 }
 #book{
     height: 40px;
-    width: 300px;
-    border-radius: 5px;
+    width: 450px;
+    border-radius: 10px;
+    padding-left: 10px;
+    padding-right: 20px;
+    margin-top: 5px;
+
 }
 label{
     
     margin-top: 10px;
+    margin-bottom: 10px;
 
 }
 #header{
-    background-color: rgb(73, 71, 71);
+     background-color: rgb(73, 71, 71); 
     text-align: center;
     margin: auto;
     max-width: 500px;
     border-radius: 20px;
     padding: 2px;
     margin-bottom: 10px;
+    color: rgb(17, 17, 17);
 }
 #remove{
    width: 110px;
-  
+   background-color: #d63939;
+}
+#remove:hover{
+   background-color: #bd2323;
+   
+}
+#output{
+    overflow: hidden;
+}
+#submit{
+    background-color: rgb(58, 58, 243);
+}
+#reset{
+    background-color: rgb(119, 115, 115);
+}
+#submit:hover{
+    background-color: rgb(50, 50, 150);
+}
+
+#reset:hover{
+    background-color: rgb(80, 78, 78);
+}
+#delete{
+    background-color: rgb(241, 111, 111);
+}
+#delete:hover{
+    background-color: rgb(185, 38, 38);
+}
+#edit{
+    background-color: rgba(106, 156, 106, 0.747);
+}
+#edit:hover{
+    background-color: rgb(48, 119, 48);
+}
+#btn{
+    display: flex;
+    padding: 5px;
+    gap: 70px;
+} */
+
+/* Reset */
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+/* Page background */
+body{
+    background:#eef2f7;
+}
+
+/* Main container */
+#whole{
+    display:flex;
+    height:100vh;
+}
+
+/* LEFT SIDE (Form Section) */
+#left{
+    width:40%;
+    background:white;
+    padding:25px;
+    border-right:2px solid #ddd;
+    align-content: center;
+}
+
+/* Header */
+#header{
+    text-align:center;
+    margin-bottom:25px;
+}
+
+#header h2{
+    color:#333;
+}
+
+/* Labels */
+label{
+    font-size:15px;
+    color:#444;
+}
+
+/* Inputs */
+select,
+input{
+    width:100%;
+    padding:10px;
+    margin:10px 0 20px 0;
+    border-radius:6px;
+    border:1px solid #ccc;
+}
+
+/* Buttons */
+button{
+    width:100%;
+    padding:10px;
+    margin-bottom:10px;
+    border:none;
+    border-radius:6px;
+    background:#4a7cf3;
+    color:white;
+    font-weight:bold;
+    cursor:pointer;
+}
+
+button:hover{
+    background:#2e5bd3;
+}
+
+/* Remove button */
+#remove{
+    background:#e74c3c;
+}
+
+#remove:hover{
+    background:#c0392b;
+}
+
+/* RIGHT SIDE (Bookmark Display) */
+#right{
+    width:70%;
+    padding:30px;
+    overflow-y:auto;
+}
+
+/* Bookmark container */
+#output{
+    display:flex;
+    flex-wrap:wrap;
+    gap:20px;
+}
+
+/* Bookmark Card */
+.card{
+    width:200px;
+    background:white;
+    padding:15px;
+    border-radius:8px;
+    box-shadow:0 3px 8px rgba(0,0,0,0.15);
+}
+
+.card a{
+    text-decoration:none;
+    color:#333;
+    font-weight:bold;
 }

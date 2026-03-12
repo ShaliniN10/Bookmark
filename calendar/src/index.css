@@ -1,0 +1,57 @@
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  height: 100vh;
+ 
+  display: block;  
+}
+
+.main {
+  display: flex;
+  flex-direction: column;  
+ 
+  align-items: center;
+  gap: 200px;   
+  margin-top: 50px;
+ 
+}
+
+.set-date{
+  padding: 12px 25px;
+  font-size: 16px;
+  border-radius: 6px;
+  cursor: pointer;
+ 
+  
+}
+
+.calendar-container {
+  position: relative; 
+  top: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 70vh;
+}
+
+.calendar-popup {
+  position: absolute;
+ 
+}
+.calendar-container {
+  position: relative;
+}
+
+
+.calendar-popup.bottom {
+  bottom: 45px;
+}
+
+.calendar-popup.top {
+ 
+   top: 45px;
+}
+

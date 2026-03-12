@@ -11,12 +11,14 @@
 </head>
 <body onload="show()">
     <div id="whole">
+        <div id="left">
         <div id="header">
             <h2>BOOKMARKS</h2>
         </div>
         <!-- <h2>BOOKMARKS</h2> -->
         <strong><label for="">Select Category</label></strong>
         <br>
+       
         <select name="categories" id="cat" onclick="addCategory()">
             <option value="google">google</option>
             <option value="twitter">twitter</option>
@@ -33,7 +35,11 @@
         <button type="button" onclick="storedata()">Submit</button>
         <button type="reset" onclick="reset()">reset</button>
         <button id="remove" type="button" onclick="removeCategory()">Removecategory</button>
-        <p id="output"></p>
+        </div>
+        <div id="right">
+ 
+           <p id="output"></p>
+        </div>
     </div>
 
 </body>

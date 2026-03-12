@@ -1,0 +1,169 @@
+.App {
+  text-align: center;
+  background-attachment: violet;
+}
+
+.App-logo {
+  height: 40vmin;
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .App-logo {
+    animation: App-logo-spin infinite 20s linear;
+  }
+}
+
+.App-header {
+  background-color: #282c34;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-size: calc(10px + 2vmin);
+  color: white;
+}
+
+.App-link {
+  color: #61dafb;
+}
+
+@keyframes App-logo-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+.App{
+  width: 400px;
+  margin: auto;
+  background-color: rgb(247, 241, 234);
+  box-shadow: 0 0 10px rgba(0,0,0,0.5);
+  margin-top: 10%;
+  
+}
+
+
+#header{
+  
+  justify-content: space-between;
+  padding: 10px;
+  background-color: rgb(211, 189, 211);
+
+}
+#days{
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  justify-content: space-around;
+  padding: 10px;
+  margin-bottom: 10px;
+  background-color: rgb(211, 189, 211);
+}
+#date{
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  justify-content: space-around;
+  padding: 20px 20px;
+ 
+
+}
+#day-value{
+  width: 40px;
+  height: 40px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-radius: 10px;
+  padding: 10px;
+  border: none;
+  margin: 5px;
+  
+
+}
+#day-value:hover{
+ background-color: lightblue;
+  cursor: pointer;
+}
+.day-current{
+  background-color: lightcoral;
+  color: white;
+}
+
+#year{
+  display: grid;
+}
+.select{
+  display: flex;
+ justify-content: space-between;
+  padding: 5px;
+  margin: 0 5px;
+
+}
+.select button{
+  padding: 10px;
+  background-color:#eee;
+  border: none;
+  cursor: pointer;
+  font-size: medium;
+}
+
+
+.year-grid{
+display:grid;
+grid-template-columns:repeat(4,1fr);
+gap:10px;
+}
+
+.year-box{
+padding:10px;
+background:#eee;
+border:none;
+}
+
+.year-selected{
+padding:10px;
+background:#007bff;
+color:white;
+border:none;
+}
+.year-container {
+  display: flex;
+  justify-content: center;
+  z-index: 1000;
+}
+
+.months{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:10px;
+}
+
+.month-box{
+padding:10px;
+background:#eee;
+border:none;
+}
+
+.month-selected{
+padding:10px;
+background:#007bff;
+color:white;
+border:none;
+}
+ .month-header {
+  padding: 5px;
+  margin: 10px;
+  align-items: flex-start;
+ }
+ .month-header button {
+  padding: 10px;
+  background-color: rgb(211, 189, 211);
+  border: none;
+  cursor: pointer;
+  font-size: medium;
+}
+
+
